@@ -15,6 +15,8 @@ classDiagram
         +subjects: dict
         +examination: Examination
         +attendance: Attendance
+        +calculate_average() float
+        +display_report() str
         +get_details() str
         +add_subject(subject) void
     }
@@ -61,7 +63,7 @@ classDiagram
 
 ## Class Responsibilities
 - **Person:** abstract parent class with a validated name.
-- **Student:** student identity, department and associated academic objects.
+- **Student:** student identity, department and associated academic objects; calculates average marks and prepares report text.
 - **Subject:** a subject name and optional validated marks.
 - **AcademicRecord:** abstract contract for academic summaries.
 - **Examination:** examination marks, average and grade.
