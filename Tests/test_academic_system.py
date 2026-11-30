@@ -91,6 +91,7 @@ class SystemTests(unittest.TestCase):
         reloaded = AcademicSystem(Path(self.temp.name))
         student = reloaded.search_student("101")
         self.assertEqual(student.examination.marks["Python"], 88)
+        self.assertEqual(student.subjects["Python"].marks, 88)
         self.assertEqual(student.attendance.calculate_percentage(), 90)
 
     def test_report_generation(self):
