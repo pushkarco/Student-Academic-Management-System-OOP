@@ -92,6 +92,7 @@ class SystemTests(unittest.TestCase):
         student = reloaded.search_student("101")
         self.assertEqual(student.examination.marks["Python"], 88)
         self.assertEqual(student.subjects["Python"].marks, 88)
+        self.assertEqual(student.calculate_average(), 88)
         self.assertEqual(student.attendance.calculate_percentage(), 90)
 
     def test_report_generation(self):
@@ -100,6 +101,9 @@ class SystemTests(unittest.TestCase):
         report = self.system.generate_report("101")
         self.assertIn("STUDENT ACADEMIC REPORT", report)
         self.assertIn("Grade: A+", report)
+        report_path = Path(self.temp.name) / "Reports" / "report_101.txt"
+        self.assertTrue(report_path.exists())
+        self.assertIn("STUDENT ACADEMIC REPORT", report_path.read_text(encoding="utf-8"))
 
     def test_invalid_attendance_inputs(self):
         self.system.add_student("101", "Asha", "AIDS")
