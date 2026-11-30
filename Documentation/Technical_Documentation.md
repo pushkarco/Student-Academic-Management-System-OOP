@@ -13,6 +13,7 @@
 - **Inheritance:** Student extends Person.
 - **Abstraction:** Person and AcademicRecord are abstract base classes.
 - **Polymorphism:** Examination and Attendance implement their own `summary()` methods.
+- **Object methods:** Student provides `calculate_average()` and `display_report()`.
 
 ## File Handling
 The `Student_Data` directory contains:
