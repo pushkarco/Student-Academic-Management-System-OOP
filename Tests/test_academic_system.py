@@ -58,7 +58,7 @@ class ModelTests(unittest.TestCase):
 class SystemTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.system = AcademicSystem(Path(self.temp.name))
+        self.system = AcademicSystem(Path(self.temp.name) / "Student_Data")
 
     def tearDown(self):
         self.temp.cleanup()
@@ -88,7 +88,7 @@ class SystemTests(unittest.TestCase):
         self.system.add_student("101", "Asha", "AIDS")
         self.system.enter_marks("101", "Python", 88)
         self.system.record_attendance("101", 9, 10)
-        reloaded = AcademicSystem(Path(self.temp.name))
+        reloaded = AcademicSystem(Path(self.temp.name) / "Student_Data")
         student = reloaded.search_student("101")
         self.assertEqual(student.examination.marks["Python"], 88)
         self.assertEqual(student.subjects["Python"].marks, 88)
