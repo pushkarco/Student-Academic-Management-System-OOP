@@ -21,7 +21,11 @@ class AcademicSystem:
         for row in self.storage.read("examinations.csv"):
             student = self.students.get(row["roll_number"])
             if student:
-                student.examination.set_mark(row["subject_name"], float(row["marks"]))
+                marks = float(row["marks"])
+                student.examination.set_mark(row["subject_name"], marks)
+                if row["subject_name"] not in student.subjects:
+                    student.add_subject(Subject(row["subject_name"]))
+                student.subjects[row["subject_name"]].marks = marks
         for row in self.storage.read("attendance.csv"):
             student = self.students.get(row["roll_number"])
             if student:
