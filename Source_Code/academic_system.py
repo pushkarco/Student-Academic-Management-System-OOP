@@ -1,4 +1,6 @@
-"""Academic system operations and CSV persistence integration."""
+"""Academic system operations and CSV and text-file persistence integration."""
+import re
+from pathlib import Path
 from models import Student, Subject
 from storage import CSVStorage
 
@@ -6,6 +8,8 @@ from storage import CSVStorage
 class AcademicSystem:
     def __init__(self, data_folder):
         self.storage = CSVStorage(data_folder)
+        self.reports_folder = Path(data_folder).parent / "Reports"
+        self.reports_folder.mkdir(parents=True, exist_ok=True)
         self.students = {}
         self.load_students()
 
@@ -95,10 +99,8 @@ class AcademicSystem:
 
     def generate_report(self, roll_number):
         student = self.search_student(roll_number)
-        subject_lines = [f"{name}: {mark:.2f}/100" for name, mark in student.examination.marks.items()]
-        return "\n".join([
-            "STUDENT ACADEMIC REPORT", "=======================",
-            student.get_details(), "", "Subject Marks:",
-            *(subject_lines or ["No marks entered."]), "",
-            student.examination.summary(), student.attendance.summary()
-        ])
+        report = student.display_report()
+        safe_roll = re.sub(r"[^A-Za-z0-9_-]", "_", student.roll_number)
+        report_path = self.reports_folder / f"report_{safe_roll}.txt"
+        report_path.write_text(report, encoding="utf-8")
+        return report
