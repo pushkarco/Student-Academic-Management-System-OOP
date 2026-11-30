@@ -43,7 +43,10 @@ def main():
                 system.record_attendance(roll, int(input("Sessions attended: ")), int(input("Total sessions: ")))
                 print("Attendance saved.")
             elif choice == "8":
-                print(system.generate_report(input("Roll number: ")))
+                roll = input("Roll number: ").strip()
+                print(system.generate_report(roll))
+                safe_roll = "".join(char if char.isalnum() or char in "_-" else "_" for char in roll)
+                print("Report saved at:", system.reports_folder / f"report_{safe_roll}.txt")
             elif choice == "9":
                 system.save_students()
                 print("Records saved. Exiting.")
