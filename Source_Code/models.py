@@ -59,6 +59,28 @@ class Student(Person):
             raise ValueError("Subject already exists for this student.")
         self.subjects[subject.name] = subject
 
+    def calculate_average(self) -> float:
+        """Return the student's average examination mark."""
+        return self.examination.calculate_average()
+
+    def display_report(self) -> str:
+        """Return the student's academic details and record summaries."""
+        subject_lines = [
+            f"{name}: {mark:.2f}/100"
+            for name, mark in self.examination.marks.items()
+        ]
+        return "\n".join([
+            "STUDENT ACADEMIC REPORT",
+            "=======================",
+            self.get_details(),
+            "",
+            "Subject Marks:",
+            *(subject_lines or ["No marks entered."]),
+            "",
+            self.examination.summary(),
+            self.attendance.summary()
+        ])
+
     def get_details(self) -> str:
         return f"Roll Number: {self.roll_number} | Name: {self.name} | Department: {self.department}"
 
